@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lumière Kitchen — modern dining, thoughtfully prepared. Explore our menu and reserve your table.">
+<title>Lumière Kitchen | Modern Dining</title>
+<style>
+:root{--bg:#10100f;--panel:#191917;--gold:#c9a66b;--gold2:#e4c995;--cream:#f5f0e7;--muted:#aaa49a;--line:rgba(228,201,149,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--cream);line-height:1.6}
+body,button,input,textarea{font-family:Georgia,'Times New Roman',serif}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.nav{position:fixed;z-index:20;inset:0 0 auto;background:rgba(16,16,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.3rem;letter-spacing:.12em;color:var(--gold2);font-weight:bold}
+.logo small{display:block;font: .56rem Arial,sans-serif;letter-spacing:.34em;color:var(--muted);text-align:center;margin-top:1px}
+.nav-links{display:flex;gap:30px;align-items:center;font: .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.nav-links a{color:#ddd;transition:color .25s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:12px 20px;color:var(--gold2);font: .76rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:transparent;transition:background .25s,color .25s,transform .25s}
+.nav-cta:hover,.btn:hover{background:var(--gold);color:#171511;transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--cream);padding:8px 11px;font-size:1.2rem}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:140px 24px 80px;background:linear-gradient(90deg,rgba(10,10,9,.92) 0%,rgba(10,10,9,.68) 48%,rgba(10,10,9,.18) 100%),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--bg))}
+.hero-content{max-width:1180px;width:100%;margin:auto;position:relative;z-index:1}
+.eyebrow{font: .72rem Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:22px}
+.hero h1{font-size:clamp(3.3rem,8vw,7.2rem);font-weight:normal;line-height:.98;max-width:740px;letter-spacing:-.035em}
+.hero h1 em{color:var(--gold2);font-weight:normal}
+.hero-copy{max-width:450px;color:#d0cbc1;margin:28px 0 34px;font-size:1.08rem}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn.filled{background:var(--gold);color:#171511}
+.btn.filled:hover{background:var(--gold2)}
+.scroll-note{position:absolute;z-index:2;bottom:35px;right:max(24px,calc((100vw - 1180px)/2));font: .65rem Arial,sans-serif;letter-spacing:.22em;color:var(--gold2);writing-mode:vertical-rl}
+section{padding:110px 24px}
+.container{max-width:1180px;margin:auto}
+.section-head{text-align:center;max-width:650px;margin:0 auto 54px}
+.kicker{font: .68rem Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:13px}
+h2{font-size:clamp(2.4rem,5vw,4rem);font-weight:normal;line-height:1.1}
+.section-head p{color:var(--muted);margin-top:17px}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story-image{height:560px;position:relative}
+.story-image img{width:100%;height:100%;object-fit:cover;display:block}
+.story-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:-1}
+.story-copy p{color:var(--muted);margin:22px 0}
+.signature{color:var(--gold2);font-style:italic;font-size:1.35rem;margin-top:30px}
+.menu-section{background:#151513}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.menu-card{background:var(--panel);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:transform .35s,border-color .35s}
+.menu-card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.menu-card img{width:100%;height:225px;object-fit:cover;display:block;transition:transform .7s}
+.menu-card:hover img{transform:scale(1.06)}
+.menu-card .info{padding:22px}
+.menu-card h3{font-size:1.35rem;font-weight:normal}
+.menu-card p{font: .88rem/1.6 Arial,sans-serif;color:var(--muted);margin:9px 0 16px}
+.price{color:var(--gold2);font: .9rem Arial,sans-serif}
+.menu-note{text-align:center;color:var(--muted);margin-top:34px;font-style:italic}
+.experience{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.experience-photo{background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1300&q=85') center/cover;min-height:420px}
+.experience-copy{padding:80px clamp(30px,7vw,100px);background:#20201c;display:flex;flex-direction:column;justify-content:center}
+.experience-copy p{color:var(--muted);margin:22px 0 30px}
+.features{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px}
+.feature strong{display:block;color:var(--gold2);font-size:1.4rem;font-weight:normal}
+.feature span{font: .65rem Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.reservation{background:linear-gradient(rgba(10,10,9,.88),rgba(10,10,9,.92)),url('https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1800&q=85') center/cover}
+.reservation-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.reservation-copy p{color:var(--muted);margin-top:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px;background:rgba(25,25,23,.9);padding:32px;border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:14px;background:#11110f;border:1px solid #454139;color:var(--cream);font-size:.9rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{grid-column:1/-1;resize:vertical;min-height:90px}
+form button{grid-column:1/-1}
+.form-message{grid-column:1/-1;color:var(--gold2);font: .85rem Arial,sans-serif;min-height:20px}
+.contact-strip{padding:55px 24px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.contact-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.contact-item span{display:block;font: .65rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.contact-item p{color:#d7d0c5}
+footer{padding:35px 24px;color:var(--muted);font: .75rem Arial,sans-serif}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.from-left{transform:translateX(-45px)}
+.reveal.from-right{transform:translateX(45px)}
+.reveal.visible{opacity:1;transform:translate(0,0)}
+.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+.hero .eyebrow,.hero h1,.hero-copy,.hero-actions{animation:heroIn .9s both}
+.hero h1{animation-delay:.12s}.hero-copy{animation-delay:.28s}.hero-actions{animation-delay:.42s}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#141411;padding:24px;flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}
+ .story-grid,.reservation-grid{grid-template-columns:1fr;gap:45px}.story-image{height:420px;margin-right:18px}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}.experience{grid-template-columns:1fr}.experience-photo{min-height:340px}
+ .reservation-grid{gap:35px}
+}
+@media(max-width:540px){
+ section{padding:80px 20px}.hero{padding:130px 20px 90px;background-position:58% center}
+ .hero h1{font-size:3.5rem}.hero-copy{font-size:.98rem}
+ .menu-grid{grid-template-columns:1fr}.menu-card img{height:240px}
+ form{grid-template-columns:1fr;padding:20px}.experience-copy{padding:65px 25px}
+ .scroll-note{display:none}.contact-inner{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="nav-inner">
+  <a class="logo" href="#home">LUMIÈRE<small>K I T C H E N</small></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="#reserve">Reserve a Table</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">A little taste of something extraordinary</div>
+  <h1>Good food.<br><em>Beautiful</em> moments.</h1>
+  <p class="hero-copy">Thoughtfully prepared dishes, warm hospitality and an atmosphere made for lingering a little longer.</p>
+  <div class="hero-actions"><a class="btn filled" href="#menu">Explore the Menu</a><a class="btn" href="#reserve">Book Your Table</a></div>
+ </div>
+ <div class="scroll-note">SCROLL TO DISCOVER ↓</div>
+</section>
+
+<section id="story">
+ <div class="container story-grid">
+  <div class="story-image reveal from-left"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Beautifully presented restaurant dish" loading="lazy"></div>
+  <div class="story-copy reveal from-right">
+   <div class="kicker">Our story</div><h2>Made with care.<br>Served with soul.</h2>
+   <p>At Lumière Kitchen, we believe memorable dining is about more than what is on the plate. It is the ingredients chosen with care, the details that make you feel welcome and the moments shared around the table.</p>
+   <p>Our kitchen brings familiar flavours together with a fresh point of view, creating food that feels special without ever feeling complicated.</p>
+   <div class="signature">Come hungry. Leave happy.</div>
+  </div>
+ </div>
+</section>
+
+<section class="menu-section" id="menu">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">A few favourites</div><h2>From our kitchen</h2><p>A small preview of the flavours we love. Our sample menu is designed to make every visit feel like an occasion.</p></div>
+  <div class="menu-grid">
+   <article class="menu-card reveal delay-1"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Fresh seasonal salad" loading="lazy"><div class="info"><h3>Garden Table Salad</h3><p>Seasonal greens, roasted vegetables, citrus dressing and toasted seeds.</p><span class="price">₦8,500</span></div></article>
+   <article class="menu-card reveal delay-2"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85" alt="Grilled steak dish" loading="lazy"><div class="info"><h3>Signature Grill</h3><p>Grilled premium cut, herb butter and our house potatoes.</p><span class="price">₦18,000</span></div></article>
+   <article class="menu-card reveal delay-3"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=85" alt="Pasta with herbs" loading="lazy"><div class="info"><h3>Silk Road Pasta</h3><p>Fresh pasta, slow-roasted tomatoes, parmesan and basil.</p><span class="price">₦12,000</span></div></article>
+   <article class="menu-card reveal delay-1"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85" alt="Freshly baked pizza" loading="lazy"><div class="info"><h3>Wood-fired Favourite</h3><p>Thin crust, mozzarella, garden herbs and rich tomato sauce.</p><span class="price">₦11,500</span></div></article>
+   <article class="menu-card reveal delay-2"><img src="https://images.unsplash.com/photo-1551024506-0җиң?auto=format&fit=crop&w=800&q=85" alt="Dessert selection" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85'"><div class="info"><h3>Golden Hour Dessert</h3><p>A delicate sweet finish, made fresh by our pastry kitchen.</p><span class="price">₦6,000</span></div></article>
+   <article class="menu-card reveal delay-3"><img src="https://images.unsplash.com/photo-1513558161293-c0231f9e7c1?auto=format&fit=crop&w=800&q=85" alt="Refreshing fruit drink" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513558161293-c0231f9e7c1c?auto=format&fit=crop&w=800&q=85'"><div class="info"><h3>House Refreshers</h3><p>Bright, refreshing seasonal blends with a little sparkle.</p><span class="price">₦4,500</span></div></article>
+  </div>
+  <p class="menu-note reveal">Sample menu and prices for demonstration purposes.</p>
+ </div>
+</section>
+
+<section class="experience" id="experience">
+ <div class="experience-photo reveal"></div>
+ <div class="experience-copy reveal from-right">
+  <div class="kicker">The Lumière experience</div><h2>Stay for the<br>whole evening.</h2>
+  <p>Whether it is a relaxed lunch, a special celebration or a spontaneous dinner, there is always room at our table. Settle in, take your time and enjoy the little things.</p>
+  <a class="btn" href="#reserve">Make a Reservation</a>
+  <div class="features"><div class="feature"><strong>01</strong><span>Fresh ingredients</span></div><div class="feature"><strong>02</strong><span>Thoughtful service</span></div><div class="feature"><strong>03</strong><span>Warm atmosphere</span></div></div>
+ </div>
+</section>
+
+<section class="reservation" id="reserve">
+ <div class="container reservation-grid">
+  <div class="reservation-copy reveal from-left"><div class="kicker">Your table is waiting</div><h2>Make an evening of it.</h2><p>Planning a visit? Send us your preferred date and details using the sample reservation form. This portfolio demo confirms the request on screen; it does not send a real booking.</p></div>
+  <form id="bookingForm" class="reveal from-right">
+   <input name="name" placeholder="Your name" aria-label="Your name" required>
+   <input name="email" type="email" placeholder="Email address" aria-label="Email address" required>
+   <input name="date" type="date" aria-label="Reservation date" required>
+   <select name="guests" aria-label="Number of guests" required><option value="">Guests</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select>
+   <textarea name="message" placeholder="Any special requests? (optional)" aria-label="Special requests"></textarea>
+   <button class="btn filled" type="submit">Request a Table</button>
+   <p class="form-message" id="formMessage" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<div class="contact-strip" id="contact">
+ <div class="contact-inner">
+  <div class="contact-item"><span>Find us</span><p>12 Garden Avenue, Your City</p></div>
+  <div class="contact-item"><span>Opening hours</span><p>Tuesday – Sunday · 12 PM – 10 PM</p></div>
+  <div class="contact-item"><span>Get in touch</span><p>hello@lumieredemo.com · +234 800 000 0000</p></div>
+ </div>
+</div>
+</main>
+<footer><div class="footer-inner"><span class="logo">LUMIÈRE <small>K I T C H E N</small></span><span>© <span id="year"></span> Lumière Kitchen · Demonstration website by Your Website</span></div></footer>
+
+<script>
+const toggle=document.getElementById('menuToggle');
+const nav=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.textContent=open?'×':'☰';
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';
+}));
+
+// Reveal elements as they enter the viewport. Staggered classes add a gentle rhythm.
+const revealItems=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver((entries,obs)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');obs.unobserve(entry.target);}
+  });
+ },{threshold:.14,rootMargin:'0px 0px -35px 0px'});
+ revealItems.forEach(item=>observer.observe(item));
+}else{revealItems.forEach(item=>item.classList.add('visible'));}
+
+document.getElementById('year').textContent=new Date().getFullYear();
+const dateInput=document.querySelector('input[name="date"]');
+const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split('T')[0];
+document.getElementById('bookingForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ if(!form.reportValidity())return;
+ const name=form.elements.name.value.trim();
+ document.getElementById('formMessage').textContent=`Thank you, ${name}! Your sample reservation request is ready. This demo does not send or store bookings.`;
+ form.reset();
+ dateInput.min=new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>
